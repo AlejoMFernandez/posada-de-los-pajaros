@@ -120,7 +120,7 @@ body.bajo.oculta .marca{transform:translateY(-110%)}
 
 @media (max-width:767px){
   .avioneta{top:max(96px,calc(env(safe-area-inset-top) + 84px));justify-content:flex-start;padding-left:20px}
-  .banderola__tela{min-width:0;width:calc(100vw - 40px - 112px);height:auto;padding:12px 16px 12px 14px}
+  .banderola__tela{min-width:0;width:calc(100vw - 40px - 112px);height:124px;padding:12px 16px 12px 14px}
   .banderola__txt b{font-size:22px;white-space:normal;line-height:1}
   .banderola__txt b span{display:block;font-size:18px;letter-spacing:.04em}
   .banderola__txt b i{display:none}
@@ -193,7 +193,7 @@ body.bajo.oculta .marca{transform:translateY(-110%)}
 .carta-lugar__txt{display:flex;flex-direction:column;min-width:0;padding-top:4px}
 .carta-lugar__dist{margin:0 0 6px;font:500 11px/1.2 var(--l);letter-spacing:.16em;text-transform:uppercase;color:var(--pecho-t)}
 .carta-lugar h3{font-size:22px;line-height:1.08;margin-bottom:8px}
-.carta-lugar__txt p:last-child{margin:0;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.carta-lugar__txt p:last-child{margin:0;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .carta-lugar__inv{margin:10px 0 0;font:400 16px/1 "Kalam",cursive;color:var(--cielo-h);text-align:right;height:16px}
 @media (max-width:767px){
   .mapa{padding:0}

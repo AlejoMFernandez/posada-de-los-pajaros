@@ -26,12 +26,12 @@ const HABS = [
     fotos: ['vj-vj-3', 'vj-vj-6', 'vj-vj-4', 'vj-vj-11', 'vj-vj-8', 'vj-vj-5', 'vj-vj-2', 'vj-bano-6'] },
 ];
 const LUGARES = {
-  terraza: { t: 'Tu terraza', d: 'en tu habitación', x: 'Las 16 habitaciones tienen terraza o balcón, al mar o al jardín.', f: 'terraza' },
-  pileta: { t: 'La pileta', d: 'en la posada', x: 'Pileta con vista al mar, entre el jardín Feng Shui y las reposeras.', f: 'pileta' },
+  terraza: { t: 'Tu terraza', d: 'en tu habitación', x: 'Las 16 habitaciones tienen terraza o balcón.', f: 'terraza' },
+  pileta: { t: 'La pileta', d: 'en la posada', x: 'Con vista al mar, junto al jardín Feng Shui.', f: 'pileta' },
   desayuno: { t: 'El desayuno', d: 'en la posada', x: 'Buffet casero, todo incluido en las promos.', f: 'desayuno' },
-  montoya: { t: 'Playa Montoya', d: 'enfrente', x: 'La posada mira a Montoya: cruzás y estás en la arena.', f: 'montoya' },
-  puente: { t: 'El puente de La Barra', d: 'a unos 2 km', x: 'El puente ondulado sobre el arroyo Maldonado, el clásico de la zona.', f: 'puente' },
-  lobos: { t: 'Isla de Lobos', d: 'a unos 13 km', x: 'Se ve desde las ventanas de las habitaciones con vista al mar.', f: 'lobos' },
+  montoya: { t: 'Playa Montoya', d: 'enfrente', x: 'Cruzás y estás en la arena.', f: 'montoya' },
+  puente: { t: 'El puente de La Barra', d: 'a unos 2 km', x: 'El puente ondulado sobre el arroyo Maldonado.', f: 'puente' },
+  lobos: { t: 'Isla de Lobos', d: 'a unos 13 km', x: 'Se ve desde las habitaciones con vista al mar.', f: 'lobos' },
 };
 const usd = n => 'USD ' + n.toLocaleString('es-AR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
@@ -52,6 +52,8 @@ function arrancar() {
   requestAnimationFrame(() => html.classList.add('intro-va'));
   const dur = celu() ? 1800 : 2500;
   setTimeout(() => { html.classList.remove('con-intro'); iniciarHero(); }, dur);
+  // fin de la intro: se sacan sus reglas para que no demoren otras transiciones (la banda del logo)
+  setTimeout(() => html.classList.remove('intro-va'), dur + 1400);
 }
 const fotoHero = $('.ha__foto.activa img');
 Promise.race([
@@ -69,9 +71,10 @@ function heroA() {
   const pintar = () => {
     const p = PROMOS[est.heroP];
     const poner = () => { txt.innerHTML = `<b><span>${p.nombre}</span><i> · </i><em>${usd(p.total)}</em></b><small>${p.sub}</small>`; };
-    if (primera || reduce) { primera = false; poner(); }
+    if (reduce) { primera = false; poner(); }
     else {
       // el pájaro sale por la derecha y vuelve a entrar con la banderola nueva
+      primera = false;
       avi.classList.remove('cruza'); void avi.offsetWidth; avi.classList.add('cruza');
       setTimeout(poner, 690);
     }
