@@ -42,6 +42,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 h1,h2,h3{font-family:var(--t);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
 .kicker{font:500 13px/1.3 var(--l);letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px;color:var(--cielo)}
 .kicker--claro{color:#fff}
+@media (max-width:400px){.k-largo{display:none}}
 .rojo{color:var(--pecho)}
 .suave{color:var(--plumaje-2);font-weight:700}
 
@@ -50,7 +51,10 @@ h1,h2,h3{font-family:var(--t);font-weight:800;line-height:1.02;margin:0;letter-s
 .marca{position:fixed;z-index:50;top:max(16px,env(safe-area-inset-top));left:var(--pad);display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;padding:8px 14px 8px 8px;border-radius:14px;transition:background .3s,color .3s,box-shadow .3s}
 .marca__ave{width:46px;height:42px;flex:none}
 .marca__txt{font:500 12px/1.15 var(--l);letter-spacing:.16em;text-transform:uppercase}
-body.bajo .marca{background:rgba(255,255,255,.94);color:var(--plumaje);box-shadow:0 6px 20px rgba(29,99,201,.14)}
+body.bajo .marca{left:0;right:0;top:0;border-radius:0;padding:10px var(--pad);padding-top:max(10px,env(safe-area-inset-top));background:#fff;color:var(--plumaje);box-shadow:0 6px 20px rgba(29,99,201,.12)}
+body.bajo.oculta .marca{transform:translateY(-110%)}
+.marca{transition:background .3s,color .3s,box-shadow .3s,transform .35s var(--vuelo)}
+.cuenta,.vista{scroll-margin-top:72px}
 
 /* ======= Pájaro que aletea ======= */
 .ave .ala{transform-box:fill-box}
@@ -82,6 +86,8 @@ body.bajo .marca{background:rgba(255,255,255,.94);color:var(--plumaje);box-shado
 .ha__nubes i:nth-child(3){width:220px;left:44%;top:34%}
 
 .avioneta{position:absolute;left:0;right:0;top:clamp(96px,15vh,150px);display:flex;justify-content:center;pointer-events:none}
+.avioneta.cruza{animation:cruce 1.5s cubic-bezier(.55,0,.35,1)}
+@keyframes cruce{0%{transform:none}46%{transform:translateX(115vw)}46.01%{transform:translateX(-115vw)}100%{transform:none}}
 .avioneta__vuelo{display:flex;align-items:center;animation:planeo 5.5s ease-in-out infinite;will-change:transform}
 @keyframes planeo{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(.8deg)}}
 .banderola{position:relative;display:flex;align-items:stretch;pointer-events:auto}
@@ -155,14 +161,14 @@ body.bajo .marca{background:rgba(255,255,255,.94);color:var(--plumaje);box-shado
 .con-js .vu.visto{opacity:1;transform:none}
 
 /* ======= WOW · VISTA DE PÁJARO ======= */
-.vista{padding:var(--aire) 0;background:var(--arena)}
+.vista{padding:clamp(72px,8vw,112px) 0 clamp(64px,7vw,96px);background:var(--arena)}
 @media (min-width:1000px){.vista .sec-cab h2{font-size:clamp(40px,4vw,60px)}}
-.mapa{position:relative;width:min(1180px,100%,calc((100svh - 150px)*1000/640 + var(--pad)*2));margin:0 auto;padding:0 var(--pad)}
+.mapa{position:relative;width:min(1400px,100%,calc((100svh - 130px)*1000/640 + var(--pad)*2));margin:0 auto;padding:0 var(--pad)}
 .mapa__svg{display:block;width:100%;height:auto;border-radius:22px;background:var(--cielo)}
 .mapa__ruta{font:500 12px var(--l);letter-spacing:.22em;fill:#6F6347;color:#6F6347}
-.mapa__lbl{font:500 15px var(--l);letter-spacing:.26em;fill:#fff;color:#fff;stroke:#1D63C9;stroke-width:9px;paint-order:stroke;stroke-linejoin:round}
+.mapa__lbl{font:500 15px var(--l);letter-spacing:.26em;fill:#fff;color:#fff;stroke:#1D63C9;stroke-width:13px;paint-order:stroke;stroke-linejoin:round;font-weight:500}
 .mapa__lbl--osc{fill:var(--plumaje);color:var(--plumaje);font-size:13px;stroke:#F4EEDF}
-.mapa__lbl--suave{fill:#DCE8FA;color:#DCE8FA}
+.mapa__lbl--suave{fill:#fff;color:#fff}
 .mapa__estela{stroke:#fff;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;opacity:.9}
 .pines{position:absolute;inset:0;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;background:none;padding:0;width:48px;height:48px;display:grid;place-items:center}
@@ -174,15 +180,16 @@ body.bajo .marca{background:rgba(255,255,255,.94);color:var(--plumaje);box-shado
 .pin.activo i{transform:scale(1.25);background:var(--pico)}
 .pin.activo::before{animation:none}
 @media (hover:hover){.pin:hover span{opacity:1}.pin:hover i{transform:scale(1.18)}}
-.mapa__ave{position:absolute;left:0;top:0;width:clamp(56px,6.4vw,84px);aspect-ratio:390/352;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22));will-change:transform}
+.mapa__ave{position:absolute;left:0;top:0;width:clamp(60px,7.4vw,116px);aspect-ratio:390/352;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22));will-change:transform}
 
 /* postal del lugar: tamaño fijo */
 .carta-lugar{position:absolute;z-index:4;right:calc(var(--pad) + 2.4%);bottom:5%;width:min(420px,36%);background:#fff;border-radius:6px;padding:12px;box-shadow:0 24px 50px rgba(8,30,70,.35);transform:rotate(2deg);transition:transform .5s var(--vuelo)}
 .carta-lugar.cambia{transform:rotate(-1deg) translateY(10px) scale(.97)}
 .carta-lugar__in{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;height:150px}
-.carta-lugar__foto{margin:0;width:150px;height:150px;overflow:hidden;background:var(--cielo-c)}
+.carta-lugar__foto{margin:0;width:150px;height:150px;overflow:hidden;background:linear-gradient(100deg,#E4EEFB 30%,#F4F8FE 50%,#E4EEFB 70%) 0 0/200% 100%;animation:brillo 1.2s linear infinite}
+@keyframes brillo{to{background-position:-200% 0}}
 .carta-lugar__foto img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
-.carta-lugar__foto img.carga{opacity:0}
+.carta-lugar__foto img.carga{opacity:0;transition:none}
 .carta-lugar__txt{display:flex;flex-direction:column;min-width:0;padding-top:4px}
 .carta-lugar__dist{margin:0 0 6px;font:500 11px/1.2 var(--l);letter-spacing:.16em;text-transform:uppercase;color:var(--pecho-t)}
 .carta-lugar h3{font-size:22px;line-height:1.08;margin-bottom:8px}
@@ -196,6 +203,7 @@ body.bajo .marca{background:rgba(255,255,255,.94);color:var(--plumaje);box-shado
   .mapa__ruta{font-size:15px}
   .mapa__brujula{display:none}
   .pin span{display:none}
+  .pin.activo span{display:block;opacity:1;font-size:12px;padding:5px 7px}
   .carta-lugar{position:relative;right:auto;bottom:auto;width:auto;margin:16px 20px 0;transform:rotate(-1deg)}
   .carta-lugar__in{grid-template-columns:118px minmax(0,1fr);height:124px;gap:14px}
   .carta-lugar__foto{width:118px;height:118px}
@@ -203,7 +211,7 @@ body.bajo .marca{background:rgba(255,255,255,.94);color:var(--plumaje);box-shado
 }
 
 /* ======= LA CUENTA ======= */
-.cuenta{padding:var(--aire) 0;background:#fff}
+.cuenta{padding:var(--aire) 0 clamp(72px,8vw,112px);background:#fff}
 .cuenta__grid{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
 @media (min-width:1000px){.cuenta__grid{grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}.ticket{position:sticky;top:110px}}
 .cuenta__pasos{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;min-width:0}
@@ -259,7 +267,8 @@ body.bajo .marca{background:rgba(255,255,255,.94);color:var(--plumaje);box-shado
 .dia.llega,.dia.sale{background:var(--cielo);color:#fff}
 .dia.llega{border-radius:10px 0 0 10px}.dia.sale{border-radius:0 10px 10px 0}
 @media (hover:hover){.dia:not(:disabled):not(.llega):hover{background:#fff}}
-@media (max-width:400px){.cal{margin:0 -12px;padding:14px 8px}.cal__dias,.cal__grilla{gap:2px}}
+@media (max-width:400px){.cal{padding:14px 6px}.cal__dias,.cal__grilla{gap:1px}}
+.cal__pie{margin:10px 4px 0;min-height:22px;font-size:14px;color:var(--cielo-h);font-weight:600}
 
 /* ticket: alto fijo */
 .ticket__in{background:var(--arena);border-radius:4px;padding:26px 24px 22px;position:relative;
@@ -278,11 +287,12 @@ body.bajo .marca{background:rgba(255,255,255,.94);color:var(--plumaje);box-shado
 .ticket__nota{margin:14px 0 0;font-size:14px;color:var(--plumaje-2);text-align:center}
 
 /* ======= Visor ======= */
-.visor{position:fixed;inset:0;z-index:80;background:rgba(10,14,22,.94);display:grid;place-items:center;padding:60px 0 70px}
+.visor{position:fixed;inset:0;z-index:80;background:rgba(8,12,20,.985);display:grid;place-items:center;padding:60px 0 70px}
 .visor__pista{width:min(1100px,100%);height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 .visor__pista::-webkit-scrollbar{display:none}
 .visor__pista figure{flex:0 0 100%;margin:0;display:grid;place-items:center;scroll-snap-align:center;padding:0 16px}
-.visor__pista img{max-height:100%;width:auto;object-fit:contain;border-radius:6px}
+.visor__pista img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:6px;-webkit-user-drag:none;user-select:none}
+.visor__pista{cursor:grab}
 .visor__x{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:28px;line-height:1;color:#111}
 .visor__nav{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:28px;transform:translateY(-50%)}
 .visor__nav--prev{left:16px}.visor__nav--next{right:16px}
@@ -307,7 +317,7 @@ html.con-intro body{overflow:hidden}
 /* A: el pájaro entra arrastrando la banderola y el cielo se abre en la foto */
 .con-intro .ha .ha__fotos{clip-path:inset(100% 0 0 0)}
 .con-intro .ha .ha__nubes{opacity:1}
-.con-intro .ha .avioneta__vuelo{transform:translateX(-125vw)}
+.con-intro .ha .avioneta__vuelo{animation:none;transform:translateX(-125vw)}
 .con-intro .ha__pie>*,.con-intro .marca,.con-intro .ha::after{opacity:0}
 .intro-va .ha .ha__fotos{clip-path:inset(0);transition:clip-path 1s cubic-bezier(.7,0,.2,1) .9s}
 .intro-va .ha .ha__nubes{opacity:0;transition:opacity .6s 1.1s}

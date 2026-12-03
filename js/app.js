@@ -31,7 +31,7 @@ const LUGARES = {
   desayuno: { t: 'El desayuno', d: 'en la posada', x: 'Buffet casero, todo incluido en las promos.', f: 'desayuno' },
   montoya: { t: 'Playa Montoya', d: 'enfrente', x: 'La posada mira a Montoya: cruzás y estás en la arena.', f: 'montoya' },
   puente: { t: 'El puente de La Barra', d: 'a unos 2 km', x: 'El puente ondulado sobre el arroyo Maldonado, el clásico de la zona.', f: 'puente' },
-  lobos: { t: 'Isla de Lobos', d: 'a unos 13 km, mar adentro', x: 'Se ve desde las habitaciones con vista al mar.', f: 'lobos' },
+  lobos: { t: 'Isla de Lobos', d: 'a unos 13 km', x: 'Se ve desde las ventanas de las habitaciones con vista al mar.', f: 'lobos' },
 };
 const usd = n => 'USD ' + n.toLocaleString('es-AR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
@@ -64,14 +64,17 @@ let rotHero;
 function iniciarHero() { heroA(); }
 function heroA() {
   const txt = $('.banderola__txt');
+  const avi = $('.avioneta');
+  let primera = true;
   const pintar = () => {
     const p = PROMOS[est.heroP];
-    txt.classList.add('sale');
-    setTimeout(() => {
-      txt.innerHTML = `<b><span>${p.nombre}</span><i> · </i><em>${usd(p.total)}</em></b><small>${p.sub}</small>`;
-      txt.classList.remove('sale'); txt.classList.add('entra');
-      requestAnimationFrame(() => requestAnimationFrame(() => txt.classList.remove('entra')));
-    }, 320);
+    const poner = () => { txt.innerHTML = `<b><span>${p.nombre}</span><i> · </i><em>${usd(p.total)}</em></b><small>${p.sub}</small>`; };
+    if (primera || reduce) { primera = false; poner(); }
+    else {
+      // el pájaro sale por la derecha y vuelve a entrar con la banderola nueva
+      avi.classList.remove('cruza'); void avi.offsetWidth; avi.classList.add('cruza');
+      setTimeout(poner, 690);
+    }
     $$('.ha__foto').forEach(f => f.classList.toggle('activa', +f.dataset.i === est.heroP));
     $$('.ha .promo-tab').forEach(b => { const on = +b.dataset.p === est.heroP; b.classList.toggle('activa', on); b.setAttribute('aria-selected', on); });
     
@@ -111,7 +114,12 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
 }), { threshold: 0.18 });
 $$('.vu').forEach((el, i) => { el.style.setProperty('--d', i % 3); io.observe(el); });
-addEventListener('scroll', () => document.body.classList.toggle('bajo', scrollY > innerHeight * 0.7), { passive: true });
+let yAnt = 0;
+addEventListener('scroll', () => {
+  const y = scrollY, b = document.body;
+  b.classList.toggle('bajo', y > innerHeight * 0.7);
+  if (Math.abs(y - yAnt) > 6) { b.classList.toggle('oculta', y > yAnt && y > innerHeight * 0.7); yAnt = y; }
+}, { passive: true });
 
 /* ---------- WOW · VISTA DE PÁJARO ---------- */
 (function vista() {
@@ -146,7 +154,7 @@ addEventListener('scroll', () => document.body.classList.toggle('bajo', scrollY 
     const l = LUGARES[id];
     carta.classList.add('cambia');
     const img = $('#clFoto');
-    img.classList.add('carga');
+    img.classList.add('carga'); img.removeAttribute('src');
     const nuevo = new Image(); nuevo.src = `img/lugar/${l.f}.webp`;
     (nuevo.decode ? nuevo.decode() : Promise.resolve()).catch(() => {}).then(() => { img.src = nuevo.src; img.alt = l.t; img.classList.remove('carga'); });
     $('#clTit').textContent = l.t; $('#clDist').textContent = l.d; $('#clDesc').textContent = l.x;
@@ -183,6 +191,8 @@ addEventListener('scroll', () => document.body.classList.toggle('bajo', scrollY 
   addEventListener('resize', reubicar);
   requestAnimationFrame(reubicar);
   // invitación: al entrar en pantalla vuela solo a la pileta
+  const precarga = new IntersectionObserver(es => { if (es[0].isIntersecting) { precarga.disconnect(); Object.values(LUGARES).forEach(l => { const i = new Image(); i.src = `img/lugar/${l.f}.webp`; }); } }, { rootMargin: '600px' });
+  precarga.observe(mapa);
   const ioM = new IntersectionObserver(es => { if (es[0].isIntersecting) { ioM.disconnect(); setTimeout(() => { reubicar(); actual = null; volar($('.pin[data-l="pileta"]')); }, 700); } }, { threshold: 0.5 });
   ioM.observe(mapa);
 })();
@@ -275,6 +285,8 @@ addEventListener('scroll', () => document.body.classList.toggle('bajo', scrollY 
       h += `<button class="${cls}" data-t="${+d}" ${off ? 'disabled' : ''} aria-label="${fmtDia(d)}">${n}</button>`;
     }
     $('#calGrilla').innerHTML = h;
+    const pie = $('#calPie');
+    pie.textContent = sale && (sale.getMonth() !== mes.getMonth() || sale.getFullYear() !== mes.getFullYear()) ? `Te vas el ${fmtDia(sale)} →` : '';
   }
   $('#calGrilla').addEventListener('click', e => {
     const b = e.target.closest('.dia'); if (!b || b.disabled) return;
@@ -309,13 +321,13 @@ function abrirVisor(h, i = 0) {
   vp.innerHTML = h.fotos.map((f, k) => `<figure><img src="img/hab/${f}.webp" alt="${h.nombre}, foto ${k + 1}" width="605" height="465"></figure>`).join('');
   $('#visorTit').textContent = h.nombre;
   visor.hidden = false;
-  vScrollY = scrollY; document.body.style.cssText = `position:fixed;top:-${vScrollY}px;left:0;right:0`;
+  vScrollY = scrollY; document.body.style.cssText = `position:fixed;top:-${vScrollY}px;left:0;right:0;width:100%`;
   requestAnimationFrame(() => { vp.scrollLeft = i * vp.clientWidth; contar(); });
   $('#visorX').focus();
 }
 const contar = () => { if (!vHab) return; const i = Math.round(vp.scrollLeft / vp.clientWidth); $('#visorCont').textContent = `${i + 1} / ${vHab.fotos.length}`; };
 vp.addEventListener('scroll', () => requestAnimationFrame(contar), { passive: true });
-const cerrarVisor = () => { visor.hidden = true; document.body.style.cssText = ''; scrollTo(0, vScrollY); vHab = null; };
+const cerrarVisor = () => { visor.hidden = true; document.body.style.cssText = ''; html.style.scrollBehavior = 'auto'; scrollTo({ top: vScrollY, behavior: 'instant' }); html.style.scrollBehavior = ''; vHab = null; };
 $('#visorX').addEventListener('click', cerrarVisor);
 visor.addEventListener('click', e => { if (e.target === visor || e.target.tagName === 'FIGURE') cerrarVisor(); });
 $('#visorPrev').addEventListener('click', () => vp.scrollBy({ left: -vp.clientWidth, behavior: 'smooth' }));
@@ -326,4 +338,21 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') $('#visorNext').click();
   if (e.key === 'ArrowLeft') $('#visorPrev').click();
 });
-arrastreMouse(vp);
+// arrastre del visor con el mouse: alcanza con ~60 px para pasar de foto
+vp.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse') return;
+  e.preventDefault();
+  const x0 = e.clientX, s0 = vp.scrollLeft, w = vp.clientWidth, i0 = Math.round(s0 / w);
+  vp.style.scrollSnapType = 'none'; vp.style.cursor = 'grabbing';
+  let movio = false;
+  const m = ev => { const dx = ev.clientX - x0; if (Math.abs(dx) > 4) movio = true; vp.scrollLeft = s0 - dx; };
+  const u = ev => {
+    removeEventListener('pointermove', m); removeEventListener('pointerup', u);
+    const dx = ev.clientX - x0, n = vHab ? vHab.fotos.length : 1;
+    const i = Math.max(0, Math.min(n - 1, i0 + (dx < -60 ? 1 : dx > 60 ? -1 : 0)));
+    vp.scrollTo({ left: i * w, behavior: 'smooth' });
+    setTimeout(() => { vp.style.scrollSnapType = ''; vp.style.cursor = ''; }, 420);
+    if (movio) vp.addEventListener('click', ev2 => ev2.stopPropagation(), { capture: true, once: true });
+  };
+  addEventListener('pointermove', m); addEventListener('pointerup', u);
+});

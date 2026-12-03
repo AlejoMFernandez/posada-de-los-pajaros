@@ -27,7 +27,7 @@
 <link rel="preload" href="fonts/rethink-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero/29-m.webp" media="(max-width: 767px)">
 <link rel="preload" as="image" href="img/hero/24.webp" media="(min-width: 768px)">
-<link rel="stylesheet" href="css/estilos.css?v=1">
+<link rel="stylesheet" href="css/estilos.css?v=2">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
 
   <div class="ha__pie">
     <div class="ha__dato">
-      <p class="kicker">Hotel Design · La Barra, Punta del Este</p>
+      <p class="kicker">Hotel Design · La Barra<span class="k-largo">, Punta del Este</span></p>
       <h1 class="ha__titulo">16 habitaciones con terraza frente a playa Montoya.</h1>
     </div>
     <div class="ha__acciones">
@@ -110,6 +110,7 @@
           </div>
           <div class="cal__dias" aria-hidden="true"><span>lu</span><span>ma</span><span>mi</span><span>ju</span><span>vi</span><span>sá</span><span>do</span></div>
           <div class="cal__grilla" id="calGrilla"></div>
+          <p class="cal__pie" id="calPie" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -175,8 +176,8 @@
         <rect x="-52" y="34" width="60" height="13" rx="6.5" fill="#35C6D3"/>
       </g>
       <text x="532" y="234" text-anchor="end" class="mapa__lbl mapa__lbl--osc">LA POSADA</text>
-      <text x="114" y="128" class="mapa__lbl mapa__lbl--osc">LA BARRA</text>
-      <text x="762" y="350" text-anchor="end" class="mapa__lbl">PLAYA MONTOYA</text>
+      <text x="128" y="128" class="mapa__lbl mapa__lbl--osc">LA BARRA</text>
+      <text x="746" y="350" text-anchor="end" class="mapa__lbl">PLAYA MONTOYA</text>
       <text x="226" y="562" class="mapa__lbl">ISLA DE LOBOS</text>
       <text x="420" y="452" text-anchor="middle" class="mapa__lbl mapa__lbl--suave">OCÉANO ATLÁNTICO</text>
       <g class="mapa__brujula" transform="translate(948 58)"><circle r="24" fill="#fff"/><path d="M0 -15 L7 5 L0 1 L-7 5 Z" fill="#FF0016"/><text y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#4C4C4F">N</text></g>
@@ -198,7 +199,7 @@
     <!-- postal fija -->
     <div class="carta-lugar" id="cartaLugar" aria-live="polite">
       <div class="carta-lugar__in">
-        <figure class="carta-lugar__foto"><img id="clFoto" src="img/lugar/terraza.webp" alt="" width="720" height="720"></figure>
+        <figure class="carta-lugar__foto"><img id="clFoto" src="img/lugar/terraza.webp" alt="" width="720" height="720" loading="lazy"></figure>
         <div class="carta-lugar__txt">
           <p class="carta-lugar__dist" id="clDist">en la posada</p>
           <h3 id="clTit">Tu terraza</h3>
@@ -260,6 +261,6 @@
   </symbol>
 </svg>
 
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
