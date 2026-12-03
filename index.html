@@ -27,7 +27,7 @@
 <link rel="preload" href="fonts/rethink-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero/29-m.webp" media="(max-width: 767px)">
 <link rel="preload" as="image" href="img/hero/24.webp" media="(min-width: 768px)">
-<link rel="stylesheet" href="css/estilos.css?v=6">
+<link rel="stylesheet" href="css/estilos.css?v=7">
 </head>
 <body>
 
@@ -138,77 +138,13 @@
   </div>
 </section>
 
-<!-- ============ WOW · VISTA DE PÁJARO ============ -->
+<!-- ============ VISTA DE PÁJARO (simple: foto + qué es + dónde) ============ -->
 <section class="vista" id="vista" aria-labelledby="vistaT">
   <header class="sec-cab vu">
     <p class="kicker">Vista de pájaro</p>
-    <h2 id="vistaT">Tocá un lugar<br>y el pájaro te lleva.</h2>
+    <h2 id="vistaT">Lo que tenés a mano.</h2>
   </header>
-
-  <div class="mapa vu" id="mapa">
-    <svg class="mapa__svg" viewBox="0 0 1000 640" role="img" aria-label="Mapa ilustrado de La Barra con la posada, la playa Montoya, el puente y la Isla de Lobos">
-      <defs>
-        <pattern id="olas" width="46" height="22" patternUnits="userSpaceOnUse"><path d="M0 14 q11.5 -9 23 0 t23 0" fill="none" stroke="#5B98E6" stroke-width="2.4" stroke-linecap="round"/></pattern>
-        <clipPath id="clipMar"><rect width="1000" height="640"/></clipPath>
-      </defs>
-      <rect width="1000" height="640" fill="#1D63C9"/>
-      <rect y="300" width="1000" height="340" fill="url(#olas)" opacity=".55"/>
-      <!-- tierra -->
-      <path d="M0 0 H1000 V236 C930 250 880 262 820 258 C760 254 700 236 640 240 C590 244 560 262 520 266 C470 270 430 252 380 250 C340 248 312 262 282 282 L246 300 C214 288 190 266 150 262 C100 258 50 276 0 286 Z" fill="#F4EEDF"/>
-      <!-- arena -->
-      <path d="M0 286 C50 276 100 258 150 262 C190 266 214 288 246 300 L282 282 C312 262 340 248 380 250 C430 252 470 270 520 266 C560 262 590 244 640 240 C700 236 760 254 820 258 C880 262 930 250 1000 236 V256 C930 272 880 284 820 280 C760 276 700 258 640 262 C590 266 560 284 520 288 C470 292 430 274 380 272 C340 270 314 282 290 300 L252 322 C214 310 190 290 150 284 C100 278 50 296 0 308 Z" fill="#E9D9B4"/>
-      <!-- arroyo Maldonado -->
-      <path d="M200 0 C210 80 214 150 206 220 C200 260 190 290 180 312 L292 302 C268 280 252 250 250 220 C246 150 240 80 236 0 Z" fill="#1D63C9"/>
-      <!-- verdes -->
-      <g fill="#BFD8A6"><ellipse cx="420" cy="70" rx="130" ry="44"/><ellipse cx="860" cy="64" rx="120" ry="40"/><ellipse cx="80" cy="96" rx="80" ry="40"/><ellipse cx="610" cy="60" rx="70" ry="30"/></g>
-      <!-- ruta 10 -->
-      <path class="mapa__ruta-l" d="M0 210 C100 206 170 200 200 196 L266 196 C330 190 380 150 460 146 C560 140 640 132 740 134 C840 136 920 140 1000 136" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-      <path d="M0 210 C100 206 170 200 200 196 L266 196 C330 190 380 150 460 146 C560 140 640 132 740 134 C840 136 920 140 1000 136" fill="none" stroke="#C9B994" stroke-width="2" stroke-dasharray="10 12"/>
-      <text x="840" y="122" class="mapa__ruta">RUTA 10</text>
-      <!-- puente ondulado (Leonel Viera) -->
-      <path d="M198 196 q11 -26 22 0 q11 -26 22 0 q11 -26 22 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- isla de lobos -->
-      <g><path d="M120 560 c18 -22 60 -26 86 -10 c16 10 10 26 -10 30 c-30 8 -64 6 -76 -20z" fill="#E9D9B4"/><rect x="160" y="514" width="8" height="30" fill="#fff"/><path d="M156 514 h16 l-3 -8 h-10z" fill="#FF0016"/></g>
-      <!-- la posada -->
-      <g transform="translate(600 186)">
-        <path d="M-56 30 v-34 h22 v-14 h30 v14 h30 v-10 a12 12 0 0 1 24 0 v44 z" fill="#fff" stroke="#4C4C4F" stroke-width="2.5" stroke-linejoin="round"/>
-        <g fill="#4C4C4F"><rect x="-46" y="4" width="10" height="12" rx="1.5"/><rect x="-28" y="4" width="10" height="12" rx="1.5"/><rect x="-10" y="-8" width="10" height="12" rx="1.5"/><rect x="8" y="4" width="10" height="12" rx="1.5"/><rect x="34" y="4" width="10" height="12" rx="1.5"/></g>
-        <rect x="-52" y="34" width="60" height="13" rx="6.5" fill="#35C6D3"/>
-      </g>
-      <text x="532" y="234" text-anchor="end" class="mapa__lbl mapa__lbl--osc">LA POSADA</text>
-      <text x="128" y="128" class="mapa__lbl mapa__lbl--osc">LA BARRA</text>
-      <text x="746" y="350" text-anchor="end" class="mapa__lbl">PLAYA MONTOYA</text>
-      <text x="226" y="562" class="mapa__lbl">ISLA DE LOBOS</text>
-      <text x="420" y="452" text-anchor="middle" class="mapa__lbl mapa__lbl--suave">OCÉANO ATLÁNTICO</text>
-      <g class="mapa__brujula" transform="translate(948 58)"><circle r="24" fill="#fff"/><path d="M0 -15 L7 5 L0 1 L-7 5 Z" fill="#FF0016"/><text y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#4C4C4F">N</text></g>
-      <!-- trayectoria -->
-      <path class="mapa__estela" id="estela" d="" fill="none"/>
-    </svg>
-
-    <!-- pines (HTML, posición en % del mapa) -->
-    <div class="pines">
-      <button class="pin" data-l="terraza" data-sx="500" data-sy="170" aria-label="Tu terraza"><i></i><span>Tu terraza</span></button>
-      <button class="pin" data-l="pileta" data-sx="574" data-sy="247" aria-label="La pileta"><i></i><span>La pileta</span></button>
-      <button class="pin" data-l="desayuno" data-sx="706" data-sy="170" aria-label="El desayuno"><i></i><span>Desayuno</span></button>
-      <button class="pin" data-l="montoya" data-sx="720" data-sy="302" aria-label="Playa Montoya"><i></i><span>Montoya</span></button>
-      <button class="pin" data-l="puente" data-sx="231" data-sy="170" aria-label="Puente de La Barra"><i></i><span>El puente</span></button>
-      <button class="pin" data-l="lobos" data-sx="164" data-sy="535" aria-label="Isla de Lobos"><i></i><span>Isla de Lobos</span></button>
-    </div>
-    <svg class="ave mapa__ave" id="mapaAve" viewBox="96 88 390 352" aria-hidden="true"><use href="#ave-alas"/></svg>
-
-    <!-- postal fija -->
-    <div class="carta-lugar" id="cartaLugar" aria-live="polite">
-      <div class="carta-lugar__in">
-        <figure class="carta-lugar__foto"><img id="clFoto" src="img/lugar/terraza.webp" alt="" width="720" height="720" loading="lazy"></figure>
-        <div class="carta-lugar__txt">
-          <p class="carta-lugar__dist" id="clDist">en la posada</p>
-          <h3 id="clTit">Tu terraza</h3>
-          <p id="clDesc">Las 16 habitaciones tienen terraza o balcón.</p>
-        </div>
-      </div>
-      <p class="carta-lugar__inv" id="clInv">Tocá un punto del mapa</p>
-    </div>
-  </div>
+  <div class="lugares" id="lugares"></div>
 </section>
 
 <!-- ============ GALERÍA ============ -->
@@ -271,7 +207,7 @@
   <div class="visor__pista" id="visorPista"></div>
   <button class="visor__nav visor__nav--prev" id="visorPrev" aria-label="Foto anterior">‹</button>
   <button class="visor__nav visor__nav--next" id="visorNext" aria-label="Foto siguiente">›</button>
-  <p class="visor__pie"><span id="visorTit"></span> · <span id="visorCont"></span></p>
+  <p class="visor__pie"><span id="visorTit"></span> · <span id="visorCont"></span><small id="visorAyuda">Tocá la foto para acercar</small></p>
 </div>
 
 <!-- Símbolos del pájaro (logo) -->
@@ -299,6 +235,6 @@
   </symbol>
 </svg>
 
-<script type="module" src="js/app.js?v=6"></script>
+<script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

@@ -124,80 +124,23 @@ addEventListener('scroll', () => {
   if (Math.abs(y - yAnt) > 6) { b.classList.toggle('oculta', y > yAnt && y > innerHeight * 0.7); yAnt = y; }
 }, { passive: true });
 
-/* ---------- WOW · VISTA DE PÁJARO ---------- */
+/* ---------- VISTA DE PÁJARO: lugares con foto ---------- */
 (function vista() {
-  const mapa = $('#mapa'), ave = $('#mapaAve'), carta = $('#cartaLugar'), svg = $('.mapa__svg'), estela = $('#estela');
-  const pines = $$('.pin', mapa);
-  // los pines se ubican en coordenadas del dibujo (sirve para el recorte del celu)
-  const VB_D = [0, 0, 1000, 640], VB_M = [96, 84, 680, 556];
-  let vb = VB_D;
-  const ubicarPines = () => {
-    vb = celu() ? VB_M : VB_D;
-    svg.setAttribute('viewBox', vb.join(' '));
-    const r = svg.getBoundingClientRect(), m = mapa.getBoundingClientRect();
-    pines.forEach(p => {
-      const x = (r.left - m.left) + (+p.dataset.sx - vb[0]) * r.width / vb[2];
-      const y = (r.top - m.top) + (+p.dataset.sy - vb[1]) * r.height / vb[3];
-      p.style.left = x + 'px'; p.style.top = y + 'px';
-    });
-  };
-  ubicarPines();
-  let pos = null, volando = false, actual = null;
-  const centro = pin => {
-    const r = pin.getBoundingClientRect(), m = mapa.getBoundingClientRect();
-    return { x: r.left - m.left + r.width / 2, y: r.top - m.top + r.height / 2 };
-  };
-  const aSvg = p => { const r = svg.getBoundingClientRect(), m = mapa.getBoundingClientRect(); return { x: vb[0] + (p.x - (r.left - m.left)) * vb[2] / r.width, y: vb[1] + (p.y - (r.top - m.top)) * vb[3] / r.height }; };
-  let flip = 1;
-  const ponerAve = (p, ang = 0) => {
-    const w = parseFloat(getComputedStyle(ave).width) || 70;
-    ave.style.transform = `translate(${p.x - w * 0.5}px, ${p.y - w * 0.78}px) rotate(${ang}deg) scaleX(${flip})`;
-  };
-  const mostrar = id => {
-    const l = LUGARES[id];
-    carta.classList.add('cambia');
-    const img = $('#clFoto');
-    img.classList.add('carga'); img.removeAttribute('src');
-    const nuevo = new Image(); nuevo.src = `img/lugar/${l.f}.webp`;
-    (nuevo.decode ? nuevo.decode() : Promise.resolve()).catch(() => {}).then(() => { img.src = nuevo.src; img.alt = l.t; img.classList.remove('carga'); });
-    $('#clTit').textContent = l.t; $('#clDist').textContent = l.d; $('#clDesc').textContent = l.x;
-    $('#clInv').textContent = 'Tocá otro punto del mapa';
-    setTimeout(() => carta.classList.remove('cambia'), 260);
-  };
-  const volar = pin => {
-    if (volando || pin === actual) { if (pin === actual) mostrar(pin.dataset.l); return; }
-    const a = pos || centro(pines[0]), b = centro(pin);
-    pines.forEach(p => p.classList.toggle('activo', p === pin));
-    actual = pin;
-    const dist = Math.hypot(b.x - a.x, b.y - a.y);
-    const c = { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - Math.max(50, dist * 0.45) };
-    const dur = reduce ? 1 : Math.min(1400, 520 + dist * 1.3);
-    const sa = aSvg(a), sb = aSvg(b), sc = aSvg(c);
-    estela.setAttribute('d', `M${sa.x} ${sa.y} Q${sc.x} ${sc.y} ${sb.x} ${sb.y}`);
-    volando = true; ave.classList.add('vuela');
-    const t0 = performance.now();
-    const paso = now => {
-      const t = Math.min(1, (now - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const x = (1 - e) ** 2 * a.x + 2 * (1 - e) * e * c.x + e * e * b.x;
-      const y = (1 - e) ** 2 * a.y + 2 * (1 - e) * e * c.y + e * e * b.y;
-      const dx = 2 * (1 - e) * (c.x - a.x) + 2 * e * (b.x - c.x), dy = 2 * (1 - e) * (c.y - a.y) + 2 * e * (b.y - c.y);
-      const ang = Math.max(-24, Math.min(24, Math.atan2(dy, Math.abs(dx) + 1e-3) * 57.3 * 0.5));
-      flip = dx < 0 ? -1 : 1;
-      ponerAve({ x, y }, dx < 0 ? -ang : ang);
-      if (t < 1) requestAnimationFrame(paso);
-      else { volando = false; ave.classList.remove('vuela'); pos = b; ponerAve(b, 0); mostrar(pin.dataset.l); }
-    };
-    requestAnimationFrame(paso);
-  };
-  pines.forEach(p => p.addEventListener('click', () => volar(p)));
-  const reubicar = () => { ubicarPines(); if (actual) { pos = centro(actual); ponerAve(pos); } else { pos = centro(pines[0]); ponerAve(pos); } };
-  addEventListener('resize', reubicar);
-  requestAnimationFrame(reubicar);
-  // invitación: al entrar en pantalla vuela solo a la pileta
-  const precarga = new IntersectionObserver(es => { if (es[0].isIntersecting) { precarga.disconnect(); Object.values(LUGARES).forEach(l => { const i = new Image(); i.src = `img/lugar/${l.f}.webp`; }); } }, { rootMargin: '600px' });
-  precarga.observe(mapa);
-  const ioM = new IntersectionObserver(es => { if (es[0].isIntersecting) { ioM.disconnect(); setTimeout(() => { reubicar(); actual = null; volar($('.pin[data-l="pileta"]')); }, 700); } }, { threshold: 0.5 });
-  ioM.observe(mapa);
+  const grupos = [
+    { t: 'En la posada', ids: ['terraza', 'pileta', 'desayuno'] },
+    { t: 'A pasos', ids: ['montoya', 'puente', 'lobos'] },
+  ];
+  $('#lugares').innerHTML = grupos.map(g => `
+    <div class="lugares__grupo vu">
+      <h3 class="lugares__tit">${g.t}</h3>
+      <div class="lugares__fila">${g.ids.map(id => { const l = LUGARES[id]; return `
+        <article class="lugar">
+          <figure class="lugar__foto"><img src="img/lugar/${l.f}.webp?v=2" alt="${l.t}" width="720" height="540" loading="lazy" decoding="async"><span class="lugar__dist">${l.d}</span></figure>
+          <h4>${l.t}</h4>
+          <p>${l.x}</p>
+        </article>`; }).join('')}</div>
+    </div>`).join('');
+  $$('#lugares .vu').forEach((el, i) => { el.style.setProperty('--d', i); io.observe(el); });
 })();
 
 /* ---------- LA CUENTA ---------- */
@@ -330,20 +273,55 @@ function abrirVisor(h, i = 0) {
 }
 const contar = () => { if (!vHab) return; const i = Math.round(vp.scrollLeft / vp.clientWidth); $('#visorCont').textContent = `${i + 1} / ${vHab.fotos.length}`; };
 vp.addEventListener('scroll', () => requestAnimationFrame(contar), { passive: true });
-const cerrarVisor = () => { visor.hidden = true; document.body.style.cssText = ''; html.style.scrollBehavior = 'auto'; scrollTo({ top: vScrollY, behavior: 'instant' }); html.style.scrollBehavior = ''; vHab = null; };
+const cerrarVisor = () => { sacarZoom(); visor.hidden = true; document.body.style.cssText = ''; html.style.scrollBehavior = 'auto'; scrollTo({ top: vScrollY, behavior: 'instant' }); html.style.scrollBehavior = ''; vHab = null; };
 $('#visorX').addEventListener('click', cerrarVisor);
-visor.addEventListener('click', e => { if (e.target === visor || e.target.tagName === 'FIGURE') cerrarVisor(); });
+visor.addEventListener('click', e => {
+  if (e.target.tagName === 'IMG' && vp.contains(e.target)) { alternarZoom(e.target, e); return; }
+  if (visor.classList.contains('zoom')) { sacarZoom(); return; }
+  if (e.target === visor || e.target.tagName === 'FIGURE') cerrarVisor();
+});
 $('#visorPrev').addEventListener('click', () => vp.scrollBy({ left: -vp.clientWidth, behavior: 'smooth' }));
 $('#visorNext').addEventListener('click', () => vp.scrollBy({ left: vp.clientWidth, behavior: 'smooth' }));
 addEventListener('keydown', e => {
   if (visor.hidden) return;
-  if (e.key === 'Escape') cerrarVisor();
+  if (e.key === 'Escape') { if (visor.classList.contains('zoom')) sacarZoom(); else cerrarVisor(); return; }
+  if (visor.classList.contains('zoom')) return;
   if (e.key === 'ArrowRight') $('#visorNext').click();
   if (e.key === 'ArrowLeft') $('#visorPrev').click();
 });
+// zoom opcional: la foto se ve entera; un toque acerca donde tocaste y moviendo recorrés
+function origen(img, x, y) {
+  const r = img.getBoundingClientRect(), s = img.closest('figure').classList.contains('z') ? 2.4 : 1;
+  const bw = r.width / s, bh = r.height / s, l = r.left + (r.width - bw) / 2, t = r.top + (r.height - bh) / 2;
+  const px = Math.max(0, Math.min(100, (x - l) / bw * 100)), py = Math.max(0, Math.min(100, (y - t) / bh * 100));
+  img.style.transformOrigin = `${px}% ${py}%`;
+}
+function alternarZoom(img, e) {
+  const fig = img.closest('figure');
+  if (fig.classList.contains('z')) { sacarZoom(); return; }
+  origen(img, e.clientX, e.clientY);
+  fig.classList.add('z'); visor.classList.add('zoom');
+  $('#visorAyuda').textContent = 'Mové para recorrer · tocá de nuevo para alejar';
+}
+function sacarZoom() {
+  const fig = $('figure.z', vp);
+  if (fig) fig.classList.remove('z');
+  visor.classList.remove('zoom');
+  $('#visorAyuda').textContent = 'Tocá la foto para acercar';
+}
+vp.addEventListener('pointermove', e => {
+  if (!visor.classList.contains('zoom')) return;
+  const img = $('figure.z img', vp); if (img) origen(img, e.clientX, e.clientY);
+});
+vp.addEventListener('touchmove', e => {
+  if (!visor.classList.contains('zoom')) return;
+  e.preventDefault();
+  const img = $('figure.z img', vp), t = e.touches[0];
+  if (img && t) origen(img, t.clientX, t.clientY);
+}, { passive: false });
 // arrastre del visor con el mouse: alcanza con ~60 px para pasar de foto
 vp.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse') return;
+  if (e.pointerType !== 'mouse' || visor.classList.contains('zoom')) return;
   e.preventDefault();
   const x0 = e.clientX, s0 = vp.scrollLeft, w = vp.clientWidth, i0 = Math.round(s0 / w);
   vp.style.scrollSnapType = 'none'; vp.style.cursor = 'grabbing';

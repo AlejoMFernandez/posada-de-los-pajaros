@@ -160,54 +160,28 @@ body.bajo.oculta .marca{transform:translateY(-110%)}
 .con-js .vu{opacity:0;transform:translate(-26px,34px) rotate(-2.2deg);transition:opacity .7s ease,transform 1s var(--vuelo);transition-delay:calc(var(--d,0)*80ms)}
 .con-js .vu.visto{opacity:1;transform:none}
 
-/* ======= WOW · VISTA DE PÁJARO ======= */
+/* ======= VISTA DE PÁJARO (lugares con foto) ======= */
 .vista{padding:clamp(72px,8vw,112px) 0 clamp(64px,7vw,96px);background:var(--arena)}
 @media (min-width:1000px){.vista .sec-cab h2{font-size:clamp(40px,4vw,60px)}}
-.mapa{position:relative;width:min(1400px,100%,calc((100svh - 130px)*1000/640 + var(--pad)*2));margin:0 auto;padding:0 var(--pad)}
-.mapa__svg{display:block;width:100%;height:auto;border-radius:22px;background:var(--cielo)}
-.mapa__ruta{font:500 12px var(--l);letter-spacing:.22em;fill:#6F6347;color:#6F6347}
-.mapa__lbl{font:500 15px var(--l);letter-spacing:.26em;fill:#fff;color:#fff;stroke:#1D63C9;stroke-width:13px;paint-order:stroke;stroke-linejoin:round;font-weight:500}
-.mapa__lbl--osc{fill:var(--plumaje);color:var(--plumaje);font-size:13px;stroke:#F4EEDF}
-.mapa__lbl--suave{fill:#fff;color:#fff}
-.mapa__estela{stroke:#fff;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;opacity:.9}
-.pines{position:absolute;inset:0;pointer-events:none}
-.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;background:none;padding:0;width:48px;height:48px;display:grid;place-items:center}
-.pin i{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,0,22,.0),0 4px 10px rgba(0,0,0,.22);display:grid;place-items:center;transition:transform .35s var(--vuelo),box-shadow .3s}
-.pin i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--pecho)}
-.pin::before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid #fff;animation:latido 2.2s ease-out infinite;opacity:0}
-@keyframes latido{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.2);opacity:0}}
-.pin span{position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 13px/1 var(--c);background:var(--plumaje);color:#fff;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .25s}
-.pin.activo i{transform:scale(1.25);background:var(--pico)}
-.pin.activo::before{animation:none}
-@media (hover:hover){.pin:hover span{opacity:1}.pin:hover i{transform:scale(1.18)}}
-.mapa__ave{position:absolute;left:0;top:0;width:clamp(60px,7.4vw,116px);aspect-ratio:390/352;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22));will-change:transform}
-
-/* postal del lugar: tamaño fijo */
-.carta-lugar{position:absolute;z-index:4;right:calc(var(--pad) + 2.4%);bottom:5%;width:min(420px,36%);background:#fff;border-radius:6px;padding:12px;box-shadow:0 24px 50px rgba(8,30,70,.35);transform:rotate(2deg);transition:transform .5s var(--vuelo)}
-.carta-lugar.cambia{transform:rotate(-1deg) translateY(10px) scale(.97)}
-.carta-lugar__in{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;height:150px}
-.carta-lugar__foto{margin:0;width:150px;height:150px;overflow:hidden;background:linear-gradient(100deg,#E4EEFB 30%,#F4F8FE 50%,#E4EEFB 70%) 0 0/200% 100%;animation:brillo 1.2s linear infinite}
 @keyframes brillo{to{background-position:-200% 0}}
-.carta-lugar__foto img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
-.carta-lugar__foto img.carga{opacity:0;transition:none}
-.carta-lugar__txt{display:flex;flex-direction:column;min-width:0;padding-top:4px}
-.carta-lugar__dist{margin:0 0 6px;font:500 11px/1.2 var(--l);letter-spacing:.16em;text-transform:uppercase;color:var(--pecho-t)}
-.carta-lugar h3{font-size:22px;line-height:1.08;margin-bottom:8px}
-.carta-lugar__txt p:last-child{margin:0;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.carta-lugar__inv{margin:10px 0 0;font:400 16px/1 "Kalam",cursive;color:var(--cielo-h);text-align:right;height:16px}
+.lugares{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;gap:clamp(36px,4.4vw,56px)}
+.lugares__tit{font:500 13px/1 var(--l);letter-spacing:.22em;text-transform:uppercase;color:var(--cielo-h);margin:0 0 18px;display:flex;align-items:center;gap:14px}
+.lugares__tit::after{content:"";flex:1;height:1px;background:rgba(29,99,201,.22)}
+.lugares__fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.lugar{margin:0}
+.lugar__foto{position:relative;margin:0 0 14px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(100deg,#EDE5D3 30%,#F8F4EA 50%,#EDE5D3 70%) 0 0/200% 100%;animation:brillo 1.4s linear infinite}
+.lugar__foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--vuelo)}
+@media (hover:hover){.lugar:hover .lugar__foto img{transform:scale(1.04)}}
+.lugar__dist{position:absolute;left:12px;top:12px;background:#fff;color:var(--plumaje);font:600 13px/1 var(--c);padding:7px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.lugar__dist::first-letter{text-transform:uppercase}
+.lugar h4{font:800 clamp(22px,2vw,26px)/1.05 "Saira Condensed",var(--c);text-transform:uppercase;letter-spacing:.01em;color:var(--plumaje);margin:0 0 6px}
+.lugar p{margin:0;font-size:16px;line-height:1.45;color:var(--plumaje-2)}
 @media (max-width:767px){
-  .mapa{padding:0}
-  .mapa__svg{border-radius:0}
-  .mapa__lbl{font-size:19px}
-  .mapa__lbl--osc{font-size:18px}
-  .mapa__ruta{font-size:15px}
-  .mapa__brujula{display:none}
-  .pin span{display:none}
-  .pin.activo span{display:block;opacity:1;font-size:12px;padding:5px 7px}
-  .carta-lugar{position:relative;right:auto;bottom:auto;width:auto;margin:16px 20px 0;transform:rotate(-1deg)}
-  .carta-lugar__in{grid-template-columns:118px minmax(0,1fr);height:124px;gap:14px}
-  .carta-lugar__foto{width:118px;height:118px}
-  .carta-lugar h3{font-size:20px}
+  .lugares{padding:0}
+  .lugares__tit{padding:0 var(--pad)}
+  .lugares__fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad);scroll-padding:0 var(--pad);gap:14px}
+  .lugares__fila::-webkit-scrollbar{display:none}
+  .lugar{flex:0 0 78%;scroll-snap-align:start}
 }
 
 /* ======= LA CUENTA ======= */
@@ -333,17 +307,22 @@ body.bajo.oculta .marca{transform:translateY(-110%)}
 #mapaReal .leaflet-tile-pane{filter:saturate(.75) contrast(.97)}
 
 /* ======= Visor ======= */
-.visor{position:fixed;inset:0;z-index:80;background:rgba(8,12,20,.985);display:grid;place-items:center;padding:60px 0 70px}
-.visor__pista{width:min(1100px,100%);height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.visor{position:fixed;inset:0;z-index:80;background:#080C14;display:flex;flex-direction:column;padding:max(70px,calc(env(safe-area-inset-top) + 64px)) 0 max(64px,calc(env(safe-area-inset-bottom) + 56px))}
+.visor[hidden]{display:none}
+.visor__pista{flex:1;min-height:0;width:min(1200px,100%);margin:0 auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;cursor:grab}
 .visor__pista::-webkit-scrollbar{display:none}
-.visor__pista figure{flex:0 0 100%;margin:0;display:grid;place-items:center;scroll-snap-align:center;padding:0 16px}
-.visor__pista img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:6px;-webkit-user-drag:none;user-select:none}
-.visor__pista{cursor:grab}
-.visor__x{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:28px;line-height:1;color:#111}
-.visor__nav{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:28px;transform:translateY(-50%)}
+.visor__pista figure{flex:0 0 100%;height:100%;margin:0;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;padding:0 16px;overflow:hidden}
+.visor__pista img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;-webkit-user-drag:none;user-select:none;cursor:zoom-in;transition:transform .35s var(--vuelo)}
+.visor.zoom .visor__pista{overflow:hidden;cursor:default}
+.visor.zoom figure.z img{transform:scale(2.4);cursor:zoom-out;border-radius:0;transition:transform .35s var(--vuelo),transform-origin .08s linear}
+.visor.zoom figure.z{touch-action:none}
+.visor__x{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:28px;line-height:1;color:#111;z-index:2}
+.visor__nav{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:28px;transform:translateY(-50%);z-index:2}
 .visor__nav--prev{left:16px}.visor__nav--next{right:16px}
+.visor.zoom .visor__nav{display:none}
 .visor__pie{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;margin:0;font-size:15px}
-@media (max-width:767px){.visor__nav{display:none}}
+.visor__pie small{display:block;margin-top:4px;color:rgba(255,255,255,.62);font-size:13px}
+@media (max-width:767px){.visor__nav{display:none}.visor__pista figure{padding:0 8px}}
 
 /* ======= Pie ======= */
 .pie{background:var(--cielo);color:#fff;padding:72px var(--pad) 28px}
