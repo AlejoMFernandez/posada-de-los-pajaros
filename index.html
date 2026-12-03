@@ -21,13 +21,13 @@
 <link rel="icon" href="img/pajaro.svg" type="image/svg+xml">
 <script>
   (function(){var d=document.documentElement;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-intro');setTimeout(function(){d.classList.add('intro-va');d.classList.remove('con-intro')},5000);})();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-intro');setTimeout(function(){if(d.classList.contains('con-intro')){d.classList.remove('con-intro');}},5000);})();
 </script>
 <link rel="preload" href="fonts/saira-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rethink-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero/29-m.webp" media="(max-width: 767px)">
 <link rel="preload" as="image" href="img/hero/24.webp" media="(min-width: 768px)">
-<link rel="stylesheet" href="css/estilos.css?v=3">
+<link rel="stylesheet" href="css/estilos.css?v=4">
 </head>
 <body>
 
@@ -261,6 +261,6 @@
   </symbol>
 </svg>
 
-<script type="module" src="js/app.js?v=3"></script>
+<script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

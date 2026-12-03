@@ -324,7 +324,7 @@ html.con-intro body{overflow:hidden}
 .intro-va .ha .avioneta__vuelo{animation:entraAve 1.3s var(--vuelo) both,planeo 5.5s ease-in-out 1.3s infinite}
 @keyframes entraAve{from{transform:translateX(-125vw) translateY(40px) rotate(-6deg)}to{transform:none}}
 .intro-va .ha::after{opacity:1;transition:opacity .6s 1.3s}
-.intro-va .ha__pie>*,.intro-va .marca{opacity:1;transition:opacity .6s,transform .9s var(--vuelo);transition-delay:1.6s}
+.intro-va .ha__pie>*,.con-intro.intro-va .marca{opacity:1;transition:opacity .6s,transform .9s var(--vuelo);transition-delay:1.6s}
 .con-intro .ha__pie>*{transform:translate(-20px,26px) rotate(-1.5deg)}
 .intro-va .ha__pie>*{transform:none}
 .intro-va .ha__pie>*+*{transition-delay:1.75s}
@@ -332,7 +332,7 @@ html.con-intro body{overflow:hidden}
   .intro-va .ha .ha__fotos{transition-delay:.55s;transition-duration:.8s}
   .intro-va .ha .avioneta__vuelo{animation-duration:1s,5.5s;animation-delay:0s,1s}
   .intro-va .ha::after{transition-delay:.9s}
-  .intro-va .ha__pie>*,.intro-va .marca{transition-delay:1.05s}
+  .intro-va .ha__pie>*,.con-intro.intro-va .marca{transition-delay:1.05s}
   .intro-va .ha__pie>*+*{transition-delay:1.15s}
 }
 /* seguro: si algo falla, a los 5 s todo se ve */
