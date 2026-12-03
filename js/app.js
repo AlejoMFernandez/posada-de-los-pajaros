@@ -403,7 +403,7 @@ vp.addEventListener('pointerdown', e => {
   const armar = () => {
     const L = window.L; const tactil = matchMedia('(pointer: coarse)').matches;
     const mapa = L.map(caja, { center: [-34.9135, -54.8530], zoom: 14, scrollWheelZoom: false, dragging: !tactil, tap: false, zoomControl: true, attributionControl: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(mapa);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(mapa);
     const ave = $('#ave-alas').innerHTML;
     const icono = L.divIcon({ className: '', html: `<div class="pin-pajaro"><div class="pin-pajaro__c"><svg viewBox="96 88 390 352" aria-hidden="true">${ave}</svg></div></div>`, iconSize: [62, 72], iconAnchor: [31, 72] });
     L.marker(POS, { icon: icono, title: 'Posada de los Pájaros', keyboard: false }).addTo(mapa);

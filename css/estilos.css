@@ -330,6 +330,7 @@ body.bajo.oculta .marca{transform:translateY(-110%)}
 .pin-pajaro__c svg{width:44px;height:40px}
 .pin-pajaro::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);border:9px solid transparent;border-top:12px solid var(--pecho);border-bottom:0}
 .leaflet-container{font-family:var(--c)}
+#mapaReal .leaflet-tile-pane{filter:saturate(.75) contrast(.97)}
 
 /* ======= Visor ======= */
 .visor{position:fixed;inset:0;z-index:80;background:rgba(8,12,20,.985);display:grid;place-items:center;padding:60px 0 70px}
