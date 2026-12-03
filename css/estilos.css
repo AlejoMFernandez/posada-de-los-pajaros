@@ -286,6 +286,51 @@ body.bajo.oculta .marca{transform:translateY(-110%)}
 .ticket__total b{font:800 36px/1 var(--t);color:var(--pecho-t)}
 .ticket__nota{margin:14px 0 0;font-size:14px;color:var(--plumaje-2);text-align:center}
 
+/* ======= GALERÍA ======= */
+.galeria{padding:clamp(72px,8vw,112px) 0;background:#fff}
+.gal{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.gal__chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.gal__chips .promo-tab{background:var(--cielo-c);color:var(--cielo-h)}
+.gal__chips .promo-tab.activa{background:var(--cielo);color:#fff}
+.gal__chips .promo-tab.activa b{color:#fff}
+.gal__mosaico{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(160px,17vw,250px));gap:12px}
+.gal__f{position:relative;margin:0;border-radius:12px;overflow:hidden;background:linear-gradient(100deg,#E4EEFB 30%,#F4F8FE 50%,#E4EEFB 70%) 0 0/200% 100%;animation:brillo 1.2s linear infinite;cursor:zoom-in;border:0;padding:0}
+.gal__f:first-child{grid-row:span 2}
+.gal__f img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s,transform .6s var(--vuelo)}
+.gal__f img.ok{opacity:1}
+@media (hover:hover){.gal__f:hover img{transform:scale(1.04)}}
+.gal__ver{margin-top:18px;border:0;background:none;font:700 16px var(--c);color:var(--cielo-h);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0}
+@media (max-width:767px){
+  .gal__chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1) 18px;padding:2px var(--pad)}
+  .gal__chips::-webkit-scrollbar{display:none}
+  .gal__chips .promo-tab{flex:none}
+  .gal__mosaico{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);gap:10px}
+  .gal__mosaico::-webkit-scrollbar{display:none}
+  .gal__f{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center}
+  .gal__f:first-child{grid-row:auto}
+}
+
+/* ======= CÓMO LLEGAR ======= */
+.llegar{padding:clamp(72px,8vw,112px) 0;background:var(--arena)}
+.llegar__grid{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1000px){.llegar__grid{grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:stretch}}
+.llegar__mapa{border-radius:18px;overflow:hidden;min-height:clamp(340px,52vh,560px);background:var(--cielo-c);position:relative;z-index:0}
+#mapaReal{position:absolute;inset:0}
+.llegar__datos{display:flex;flex-direction:column;gap:22px;background:#fff;border-radius:18px;padding:28px}
+.llegar__dir{margin:0;line-height:1.6}
+.llegar__dir b{font:800 22px/1.2 var(--t)}
+.horas{margin:0;display:grid;gap:12px;border-top:2px dashed #D9D2C2;border-bottom:2px dashed #D9D2C2;padding:18px 0}
+.horas div{display:flex;justify-content:space-between;gap:14px}
+.horas dt{font:500 13px/1.6 var(--l);letter-spacing:.18em;text-transform:uppercase;color:var(--plumaje-2)}
+.horas dd{margin:0;font-weight:700;white-space:nowrap}
+.llegar__btns{display:flex;flex-direction:column;gap:14px;margin-top:auto}
+.llegar__wa{font-weight:600;color:var(--cielo-h);min-height:44px;display:flex;align-items:center}
+.pin-pajaro{position:relative;width:62px;height:72px}
+.pin-pajaro__c{position:absolute;left:0;top:0;width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 8px 18px rgba(8,30,70,.3);display:grid;place-items:center;border:3px solid var(--pecho)}
+.pin-pajaro__c svg{width:44px;height:40px}
+.pin-pajaro::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);border:9px solid transparent;border-top:12px solid var(--pecho);border-bottom:0}
+.leaflet-container{font-family:var(--c)}
+
 /* ======= Visor ======= */
 .visor{position:fixed;inset:0;z-index:80;background:rgba(8,12,20,.985);display:grid;place-items:center;padding:60px 0 70px}
 .visor__pista{width:min(1100px,100%);height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}

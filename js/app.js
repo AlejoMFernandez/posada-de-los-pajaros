@@ -321,7 +321,7 @@ const visor = $('#visor'), vp = $('#visorPista');
 let vHab = null, vScrollY = 0;
 function abrirVisor(h, i = 0) {
   vHab = h;
-  vp.innerHTML = h.fotos.map((f, k) => `<figure><img src="img/hab/${f}.webp" alt="${h.nombre}, foto ${k + 1}" width="605" height="465"></figure>`).join('');
+  vp.innerHTML = h.fotos.map((f, k) => `<figure><img src="${f.includes('/') ? f : `img/hab/${f}.webp`}" alt="${h.nombre}, foto ${k + 1}"></figure>`).join('');
   $('#visorTit').textContent = h.nombre;
   visor.hidden = false;
   vScrollY = scrollY; document.body.style.cssText = `position:fixed;top:-${vScrollY}px;left:0;right:0;width:100%`;
@@ -359,3 +359,55 @@ vp.addEventListener('pointerdown', e => {
   };
   addEventListener('pointermove', m); addEventListener('pointerup', u);
 });
+
+
+/* ---------- GALERÍA ---------- */
+(function galeria() {
+  const G = [
+    { id: 'casa', nombre: 'La casa', fotos: 9 },
+    { id: 'pileta', nombre: 'Pileta y jardín', fotos: 8 },
+    { id: 'desayuno', nombre: 'Desayuno', fotos: 8 },
+    { id: 'alrededores', nombre: 'Alrededores', fotos: 5 },
+  ];
+  const chips = $('#galChips'), mos = $('#galMosaico'), ver = $('#galVer');
+  let act = 0;
+  chips.innerHTML = G.map((g, i) => `<button class="promo-tab${i ? '' : ' activa'}" role="tab" aria-selected="${!i}" data-i="${i}"><b>${g.fotos} fotos</b><span>${g.nombre}</span></button>`).join('');
+  const full = (g, k) => `img/casa/${g.id}-${k}.webp`;
+  const pintar = () => {
+    const g = G[act];
+    const n = celu() ? g.fotos : Math.min(5, g.fotos);
+    mos.innerHTML = Array.from({ length: n }, (_, k) => `<button class="gal__f" type="button" data-k="${k}" aria-label="${g.nombre}, foto ${k + 1}"><img src="img/casa/${g.id}-${k + 1}-t.webp" alt="" loading="lazy" decoding="async"></button>`).join('');
+    $$('img', mos).forEach(im => { const ok = () => im.classList.add('ok'); im.complete && im.naturalWidth ? ok() : im.addEventListener('load', ok); });
+    ver.textContent = `Ver las ${g.fotos} fotos`;
+    mos.scrollLeft = 0;
+    $$('.promo-tab', chips).forEach((b, i) => { b.classList.toggle('activa', i === act); b.setAttribute('aria-selected', i === act); });
+  };
+  const abrir = k => { const g = G[act]; abrirVisor({ nombre: g.nombre, fotos: Array.from({ length: g.fotos }, (_, i) => full(g, i + 1)) }, k); };
+  chips.addEventListener('click', e => { const b = e.target.closest('.promo-tab'); if (!b) return; act = +b.dataset.i; pintar(); });
+  mos.addEventListener('click', e => { const f = e.target.closest('.gal__f'); if (f) abrir(+f.dataset.k); });
+  ver.addEventListener('click', () => abrir(0));
+  arrastreMouse(mos);
+  let ancho = celu();
+  addEventListener('resize', () => { if (celu() !== ancho) { ancho = celu(); pintar(); } });
+  pintar();
+})();
+
+/* ---------- CÓMO LLEGAR (mapa real con el pin del pájaro, anclado al lugar) ---------- */
+(function llegar() {
+  const caja = $('#mapaReal'); if (!caja) return;
+  const POS = [-34.911133, -54.845196];
+  const cargar = () => new Promise((ok, mal) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; sc.onload = ok; sc.onerror = mal; document.head.appendChild(sc);
+  });
+  const armar = () => {
+    const L = window.L; const tactil = matchMedia('(pointer: coarse)').matches;
+    const mapa = L.map(caja, { center: [-34.9135, -54.8530], zoom: 14, scrollWheelZoom: false, dragging: !tactil, tap: false, zoomControl: true, attributionControl: true });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(mapa);
+    const ave = $('#ave-alas').innerHTML;
+    const icono = L.divIcon({ className: '', html: `<div class="pin-pajaro"><div class="pin-pajaro__c"><svg viewBox="96 88 390 352" aria-hidden="true">${ave}</svg></div></div>`, iconSize: [62, 72], iconAnchor: [31, 72] });
+    L.marker(POS, { icon: icono, title: 'Posada de los Pájaros', keyboard: false }).addTo(mapa);
+  };
+  const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { io2.disconnect(); cargar().then(armar).catch(() => { caja.innerHTML = '<iframe title="Mapa" style="border:0;width:100%;height:100%" loading="lazy" src="https://www.google.com/maps?q=-34.911133,-54.845196&z=14&output=embed"></iframe>'; }); } }, { rootMargin: '400px' });
+  io2.observe(caja);
+})();

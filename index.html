@@ -27,7 +27,7 @@
 <link rel="preload" href="fonts/rethink-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero/29-m.webp" media="(max-width: 767px)">
 <link rel="preload" as="image" href="img/hero/24.webp" media="(min-width: 768px)">
-<link rel="stylesheet" href="css/estilos.css?v=4">
+<link rel="stylesheet" href="css/estilos.css?v=5">
 </head>
 <body>
 
@@ -211,6 +211,44 @@
   </div>
 </section>
 
+<!-- ============ GALERÍA ============ -->
+<section class="galeria" id="galeria" aria-labelledby="galT">
+  <header class="sec-cab vu">
+    <p class="kicker">La casa en fotos</p>
+    <h2 id="galT">Blanca, frente al mar.</h2>
+  </header>
+  <div class="gal vu">
+    <div class="gal__chips" role="tablist" aria-label="Lugares de la casa" id="galChips"></div>
+    <div class="gal__mosaico" id="galMosaico"></div>
+    <button class="gal__ver" id="galVer" type="button">Ver las 9 fotos</button>
+  </div>
+</section>
+
+<!-- ============ CÓMO LLEGAR ============ -->
+<section class="llegar" id="llegar" aria-labelledby="llegarT">
+  <header class="sec-cab vu">
+    <p class="kicker">Cómo llegar</p>
+    <h2 id="llegarT">Ruta 10, parada 48.<br><span class="suave">Frente a playa Montoya.</span></h2>
+  </header>
+  <div class="llegar__grid vu">
+    <div class="llegar__mapa">
+      <div id="mapaReal" role="region" aria-label="Mapa de la ubicación de la posada"></div>
+    </div>
+    <aside class="llegar__datos">
+      <p class="llegar__dir"><b>Posada de los Pájaros</b><br>Calle 10 esq. 5 · Ruta 10, parada 48<br>La Barra, Maldonado · Uruguay</p>
+      <dl class="horas">
+        <div><dt>Llegada</dt><dd>desde las 15:00 hs</dd></div>
+        <div><dt>Salida</dt><dd>hasta las 12:00 hs</dd></div>
+        <div><dt>Desayuno</dt><dd>8:30 a 11:00 hs</dd></div>
+      </dl>
+      <div class="llegar__btns">
+        <a class="btn-band btn-band--lleno" href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.911133,-54.845196&amp;destination_place_id=ChIJcXKjLjoDdZURO-m6A75sMmU" target="_blank" rel="noopener"><span>Cómo llegar</span></a>
+        <a class="llegar__wa" href="https://wa.me/59895904646" target="_blank" rel="noopener">WhatsApp +598 95 904 646</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
 </main>
 
 <footer class="pie">
@@ -261,6 +299,6 @@
   </symbol>
 </svg>
 
-<script type="module" src="js/app.js?v=4"></script>
+<script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>
